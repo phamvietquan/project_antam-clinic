@@ -300,12 +300,15 @@ export function PatientAppointmentsPage() {
                     <span className="tabular-nums">
                       Đặt lúc: {formatDateTimeVi(item.created_at)}
                     </span>
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                       {item.has_medical_record && (
-                        <span className="inline-flex items-center gap-1 text-primary font-medium">
+                        <Link
+                          to={`/appointments/${item.id}/record`}
+                          className="h-8 px-3 rounded-lg bg-primary-light border border-primary/30 text-primary text-xs font-medium hover:bg-primary hover:text-white inline-flex items-center gap-1.5 transition-colors"
+                        >
                           <FileText className="w-3.5 h-3.5" />
-                          Đã có bệnh án & đơn thuốc (xem/in ở T10)
-                        </span>
+                          Xem & In đơn thuốc
+                        </Link>
                       )}
                       {item.invoice && (
                         <span className="inline-flex items-center gap-1 text-ink-secondary tabular-nums">

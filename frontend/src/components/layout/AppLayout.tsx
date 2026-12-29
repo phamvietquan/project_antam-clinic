@@ -120,7 +120,7 @@ export function AppLayout({ children, title, subtitle, actions }: AppLayoutProps
     return (
       <div className="min-h-screen bg-page flex">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:flex w-60 shrink-0 bg-surface border-r border-border min-h-screen flex-col justify-between sticky top-0 self-start">
+        <aside className="hidden lg:flex w-60 shrink-0 bg-surface border-r border-border min-h-screen flex-col justify-between sticky top-0 self-start print:hidden">
           <div>
             <div className="h-16 px-4 border-b border-border flex items-center">
               <Link to="/admin" className="min-w-0">
@@ -156,7 +156,7 @@ export function AppLayout({ children, title, subtitle, actions }: AppLayoutProps
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div className="fixed inset-0 z-50 lg:hidden flex print:hidden">
             <div
               className="fixed inset-0 bg-slate-900/40"
               onClick={() => setMobileMenuOpen(false)}
@@ -192,7 +192,7 @@ export function AppLayout({ children, title, subtitle, actions }: AppLayoutProps
 
         {/* Main Content */}
         <div className="flex-1 min-w-0 flex flex-col">
-          <header className="h-16 bg-surface border-b border-border px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+          <header className="h-16 bg-surface border-b border-border px-4 sm:px-6 flex items-center justify-between gap-4 sticky top-0 z-20 print:hidden">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
@@ -210,7 +210,7 @@ export function AppLayout({ children, title, subtitle, actions }: AppLayoutProps
             {actions && <div className="flex items-center gap-2 shrink-0">{actions}</div>}
           </header>
 
-          <main className="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">{children}</main>
+          <main className="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto print:p-0 print:max-w-none">{children}</main>
         </div>
       </div>
     );
@@ -220,8 +220,8 @@ export function AppLayout({ children, title, subtitle, actions }: AppLayoutProps
   const navItems = user.role === 'DOCTOR' ? DOCTOR_NAV_ITEMS : PATIENT_NAV_ITEMS;
 
   return (
-    <div className="min-h-screen bg-page flex flex-col">
-      <header className="bg-surface border-b border-border sticky top-0 z-20">
+    <div className="min-h-screen bg-page flex flex-col print:bg-white">
+      <header className="bg-surface border-b border-border sticky top-0 z-20 print:hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-6">
             <Link to={getRoleHomePath(user.role)}>
@@ -307,9 +307,9 @@ export function AppLayout({ children, title, subtitle, actions }: AppLayoutProps
         </div>
       </header>
 
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6 print:max-w-none print:px-0 print:py-0 print:space-y-0">
         {(title || actions) && (
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
             <div>
               {title && <h1 className="text-xl font-semibold text-ink">{title}</h1>}
               {subtitle && <p className="text-sm text-ink-secondary mt-0.5">{subtitle}</p>}

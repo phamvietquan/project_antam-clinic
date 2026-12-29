@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import axios from 'axios';
 import {
   AlertCircle,
   Calendar,
   CheckCircle2,
   Clock,
+  FileText,
   Loader2,
   RefreshCw,
   Search,
@@ -438,6 +440,15 @@ export function AdminAppointmentsPage() {
                                 <XCircle className="w-3.5 h-3.5" />
                                 Hủy
                               </button>
+                            )}
+                            {item.has_medical_record && (
+                              <Link
+                                to={`/appointments/${item.id}/record`}
+                                className="h-8 px-2.5 rounded-lg border border-border bg-surface text-xs font-medium text-ink-secondary hover:text-primary hover:border-primary/40 inline-flex items-center gap-1 whitespace-nowrap"
+                              >
+                                <FileText className="w-3.5 h-3.5" />
+                                Đơn thuốc
+                              </Link>
                             )}
                           </div>
                         </td>

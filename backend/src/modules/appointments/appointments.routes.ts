@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { authenticate, authorize } from '../../middlewares/auth';
 import { validate } from '../../middlewares/validate';
 import { asyncHandler } from '../../utils/asyncHandler';
+import * as examsController from '../examinations/examinations.controller';
 import { idParamSchema } from '../specialties/specialties.schema';
 import * as appointmentsController from './appointments.controller';
 import {
@@ -34,6 +35,14 @@ router.patch(
   authorize('PATIENT', 'ADMIN'),
   validate({ params: idParamSchema, body: cancelAppointmentBodySchema }),
   asyncHandler(appointmentsController.cancelAppointment),
+);
+
+router.get(
+  '/:id/record',
+  authenticate,
+  authorize('PATIENT', 'DOCTOR', 'ADMIN'),
+  validate({ params: idParamSchema }),
+  asyncHandler(examsController.getAppointmentRecord),
 );
 
 export default router;

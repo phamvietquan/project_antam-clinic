@@ -6,6 +6,7 @@ import {
   DoctorAvailableSlotsResult,
 } from '../types/appointment';
 import { PaginatedResponse } from '../types/catalog';
+import { AppointmentMedicalRecordResult } from '../types/examination';
 import { apiClient, ApiResponse } from './client';
 
 export async function getDoctorAvailableSlotsApi(
@@ -81,6 +82,15 @@ export async function assignDoctorToAppointmentApi(
   const { data } = await apiClient.patch<ApiResponse<AppointmentItem>>(
     `/admin/appointments/${appointmentId}/assign-doctor`,
     { doctor_id: doctorId },
+  );
+  return data.data;
+}
+
+export async function getAppointmentRecordApi(
+  appointmentId: number,
+): Promise<AppointmentMedicalRecordResult> {
+  const { data } = await apiClient.get<ApiResponse<AppointmentMedicalRecordResult>>(
+    `/appointments/${appointmentId}/record`,
   );
   return data.data;
 }

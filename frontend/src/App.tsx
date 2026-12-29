@@ -11,10 +11,12 @@ import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
 import { DoctorDashboardPage } from './pages/doctor/DoctorDashboardPage';
+import { DoctorExaminationPage } from './pages/doctor/DoctorExaminationPage';
 import { PatientAppointmentsPage } from './pages/patient/PatientAppointmentsPage';
 import { PatientBookingPage } from './pages/patient/PatientBookingPage';
 import { PatientDashboardPage } from './pages/patient/PatientDashboardPage';
 import { ProfilePage } from './pages/profile/ProfilePage';
+import { PrescriptionRecordPage } from './pages/records/PrescriptionRecordPage';
 
 export default function App() {
   return (
@@ -48,12 +50,20 @@ export default function App() {
             }
           />
 
-          {/* Shared Authenticated Profile (3 roles) */}
+          {/* Shared Authenticated Profile & Electronic Prescription (3 roles) */}
           <Route
             path="/profile"
             element={
               <ProtectedRoute allowedRoles={['PATIENT', 'DOCTOR', 'ADMIN']}>
                 <ProfilePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/appointments/:id/record"
+            element={
+              <ProtectedRoute allowedRoles={['PATIENT', 'DOCTOR', 'ADMIN']}>
+                <PrescriptionRecordPage />
               </ProtectedRoute>
             }
           />
@@ -90,6 +100,14 @@ export default function App() {
             element={
               <ProtectedRoute allowedRoles={['DOCTOR']}>
                 <DoctorDashboardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/doctor/appointments/:id"
+            element={
+              <ProtectedRoute allowedRoles={['DOCTOR']}>
+                <DoctorExaminationPage />
               </ProtectedRoute>
             }
           />
