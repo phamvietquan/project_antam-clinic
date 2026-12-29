@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { GuestRoute, ProtectedRoute } from './components/common/ProtectedRoute';
 import { AuthProvider } from './contexts/AuthContext';
 import { HomePage } from './pages/HomePage';
+import { AdminAppointmentsPage } from './pages/admin/AdminAppointmentsPage';
 import { AdminDoctorsPage } from './pages/admin/AdminDoctorsPage';
 import { AdminMedicinesPage } from './pages/admin/AdminMedicinesPage';
 import { AdminOverviewPage } from './pages/admin/AdminOverviewPage';
@@ -10,6 +11,8 @@ import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
 import { DoctorDashboardPage } from './pages/doctor/DoctorDashboardPage';
+import { PatientAppointmentsPage } from './pages/patient/PatientAppointmentsPage';
+import { PatientBookingPage } from './pages/patient/PatientBookingPage';
 import { PatientDashboardPage } from './pages/patient/PatientDashboardPage';
 import { ProfilePage } from './pages/profile/ProfilePage';
 
@@ -64,6 +67,22 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/patient/booking"
+            element={
+              <ProtectedRoute allowedRoles={['PATIENT']}>
+                <PatientBookingPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/patient/appointments"
+            element={
+              <ProtectedRoute allowedRoles={['PATIENT']}>
+                <PatientAppointmentsPage />
+              </ProtectedRoute>
+            }
+          />
 
           {/* Doctor Area */}
           <Route
@@ -75,7 +94,7 @@ export default function App() {
             }
           />
 
-          {/* Admin Area (T04 CRUD) */}
+          {/* Admin Area (T04 CRUD & T07 Dispatch) */}
           <Route
             path="/admin"
             element={
@@ -105,6 +124,14 @@ export default function App() {
             element={
               <ProtectedRoute allowedRoles={['ADMIN']}>
                 <AdminMedicinesPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/appointments"
+            element={
+              <ProtectedRoute allowedRoles={['ADMIN']}>
+                <AdminAppointmentsPage />
               </ProtectedRoute>
             }
           />

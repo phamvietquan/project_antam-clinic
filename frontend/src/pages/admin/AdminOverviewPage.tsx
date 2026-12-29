@@ -9,6 +9,7 @@ import {
   Stethoscope,
   UserCheck,
 } from 'lucide-react';
+import { getAdminAppointmentsApi } from '../../api/appointments.api';
 import {
   getAdminDoctorsApi,
   getAdminMedicinesApi,
@@ -24,6 +25,7 @@ interface OverviewStats {
   doctorsAvailable: number;
   medicinesTotal: number;
   medicinesActive: number;
+  pendingAppointmentsTotal: number;
 }
 
 export function AdminOverviewPage() {
@@ -44,6 +46,7 @@ export function AdminOverviewPage() {
           docAvailable,
           medAll,
           medActive,
+          pendingAppts,
         ] = await Promise.all([
           getAdminSpecialtiesApi({ page: 1, limit: 1 }),
           getAdminSpecialtiesApi({ isActive: 'true', page: 1, limit: 1 }),
@@ -51,6 +54,7 @@ export function AdminOverviewPage() {
           getAdminDoctorsApi({ isAvailable: 'true', page: 1, limit: 1 }),
           getAdminMedicinesApi({ page: 1, limit: 1 }),
           getAdminMedicinesApi({ isActive: 'true', page: 1, limit: 1 }),
+          getAdminAppointmentsApi({ status: 'PENDING', page: 1, limit: 1 }),
         ]);
 
         if (!active) return;
@@ -61,6 +65,7 @@ export function AdminOverviewPage() {
           doctorsAvailable: docAvailable.pagination.total,
           medicinesTotal: medAll.pagination.total,
           medicinesActive: medActive.pagination.total,
+          pendingAppointmentsTotal: pendingAppts.pagination.total,
         });
       } catch (err) {
         if (!active) return;
@@ -196,19 +201,34 @@ export function AdminOverviewPage() {
           </div>
         </section>
 
-        {/* Upcoming modules info */}
+        {/* Operations & Upcoming modules */}
         <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="clinic-card p-5 flex items-start gap-3.5 bg-page/50">
-            <div className="w-9 h-9 rounded-lg bg-status-completedBg text-ink-muted flex items-center justify-center shrink-0">
-              <CalendarCheck className="w-4 h-4" />
+          <Link
+            to="/admin/appointments"
+            className="clinic-card p-5 hover:border-primary/40 transition-colors flex flex-col justify-between gap-4 group"
+          >
+            <div className="flex items-start gap-3.5">
+              <div className="w-9 h-9 rounded-lg bg-status-pendingBg text-status-pendingText flex items-center justify-center shrink-0">
+                <CalendarCheck className="w-4 h-4" />
+              </div>
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-sm font-semibold text-ink">Điều phối gán Bác sĩ</h3>
+                  {stats && stats.pendingAppointmentsTotal > 0 && (
+                    <span className="px-2 py-0.5 rounded-lg bg-status-pendingBg text-status-pendingText text-[11px] font-semibold tabular-nums">
+                      {stats.pendingAppointmentsTotal} ca chờ gán
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs text-ink-secondary">
+                  Phân công bác sĩ đúng chuyên khoa và trống giờ cho các lịch hẹn PENDING.
+                </p>
+              </div>
             </div>
-            <div>
-              <h3 className="text-sm font-semibold text-ink">Điều phối gán Bác sĩ (Tuần 2 — T06/T07)</h3>
-              <p className="text-xs text-ink-secondary mt-1">
-                Phân công bác sĩ phù hợp cho các lịch hẹn PENDING chưa chọn sẵn bác sĩ.
-              </p>
-            </div>
-          </div>
+            <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary group-hover:text-primary-hover">
+              Mở điều phối lịch khám <ArrowRight className="w-4 h-4" />
+            </span>
+          </Link>
 
           <div className="clinic-card p-5 flex items-start gap-3.5 bg-page/50">
             <div className="w-9 h-9 rounded-lg bg-status-completedBg text-ink-muted flex items-center justify-center shrink-0">

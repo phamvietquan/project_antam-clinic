@@ -1,6 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, CalendarClock, Loader2, Search, Stethoscope, UserCircle } from 'lucide-react';
+import {
+  AlertCircle,
+  CalendarCheck,
+  CalendarClock,
+  CalendarPlus,
+  Loader2,
+  Search,
+  Stethoscope,
+} from 'lucide-react';
 import { getPublicDoctorsApi, getPublicSpecialtiesApi } from '../../api/catalog.api';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { AppLayout } from '../../components/layout/AppLayout';
@@ -56,10 +64,16 @@ export function PatientDashboardPage() {
       title={`Xin chào, ${user?.full_name ?? 'Bệnh nhân'}`}
       subtitle="Tra cứu chuyên khoa, đội ngũ bác sĩ và quản lý hồ sơ sức khỏe tại An Tâm Clinic"
       actions={
-        <Link to="/profile" className="clinic-btn-secondary">
-          <UserCircle className="w-4 h-4" />
-          Hồ sơ cá nhân
-        </Link>
+        <>
+          <Link to="/patient/appointments" className="clinic-btn-secondary">
+            <CalendarCheck className="w-4 h-4" />
+            Lịch hẹn của tôi
+          </Link>
+          <Link to="/patient/booking" className="clinic-btn-primary">
+            <CalendarPlus className="w-4 h-4" />
+            Đặt lịch khám
+          </Link>
+        </>
       }
     >
       <div className="space-y-6">
@@ -93,7 +107,12 @@ export function PatientDashboardPage() {
               </p>
             </div>
           </div>
-          <StatusBadge variant="completed" label="Đặt lịch & Trợ lý AI mở ở Tuần 2–3" />
+          <div className="flex flex-wrap items-center gap-2">
+            <Link to="/patient/booking" className="clinic-btn-primary">
+              <CalendarPlus className="w-4 h-4" />
+              Đặt lịch khám ngay
+            </Link>
+          </div>
         </section>
 
         {/* Specialties & Doctors Lookup */}
@@ -163,12 +182,18 @@ export function PatientDashboardPage() {
                       {doc.bio}
                     </p>
                   )}
-                  <div className="pt-2 border-t border-border flex items-center justify-between text-xs">
+                  <div className="pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="inline-flex items-center gap-1 text-status-confirmedText font-medium">
                       <Stethoscope className="w-3.5 h-3.5" />
-                      Đang nhận lịch khám
+                      Đang nhận lịch · Phí chốt sau khi khám
                     </span>
-                    <span className="text-ink-muted">Phí khám chốt sau khi khám</span>
+                    <Link
+                      to={`/patient/booking?specialtyId=${doc.specialty_id}&doctorId=${doc.id}`}
+                      className="h-8 px-3 rounded-lg bg-primary text-white text-xs font-medium hover:bg-primary-hover inline-flex items-center gap-1.5 transition-colors"
+                    >
+                      <CalendarPlus className="w-3.5 h-3.5" />
+                      Đặt lịch
+                    </Link>
                   </div>
                 </article>
               ))}

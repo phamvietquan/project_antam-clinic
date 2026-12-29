@@ -2,6 +2,7 @@ import { ReactNode, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   CalendarCheck,
+  CalendarPlus,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -34,16 +35,18 @@ interface NavItem {
 
 const ADMIN_NAV_ITEMS: NavItem[] = [
   { to: '/admin', label: 'Tổng quan', icon: LayoutDashboard, end: true },
+  { to: '/admin/appointments', label: 'Điều phối lịch khám', icon: CalendarCheck },
   { to: '/admin/doctors', label: 'Quản lý bác sĩ', icon: UserCheck },
   { to: '/admin/specialties', label: 'Chuyên khoa', icon: Stethoscope },
   { to: '/admin/medicines', label: 'Danh mục thuốc', icon: Pill },
-  { to: '/admin/appointments', label: 'Điều phối lịch khám', icon: CalendarCheck, badge: 'T06', disabled: true },
   { to: '/admin/invoices', label: 'Quản lý hóa đơn', icon: Receipt, badge: 'T11', disabled: true },
   { to: '/profile', label: 'Hồ sơ cá nhân', icon: UserCircle },
 ];
 
 const PATIENT_NAV_ITEMS: NavItem[] = [
   { to: '/patient', label: 'Tổng quan', icon: LayoutDashboard, end: true },
+  { to: '/patient/booking', label: 'Đặt lịch khám', icon: CalendarPlus },
+  { to: '/patient/appointments', label: 'Lịch hẹn của tôi', icon: CalendarCheck },
   { to: '/profile', label: 'Hồ sơ cá nhân', icon: UserCircle },
 ];
 
