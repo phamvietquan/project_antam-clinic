@@ -311,10 +311,15 @@ export function PatientAppointmentsPage() {
                         </Link>
                       )}
                       {item.invoice && (
-                        <span className="inline-flex items-center gap-1 text-ink-secondary tabular-nums">
+                        <Link
+                          to="/patient/invoices"
+                          className="h-8 px-3 rounded-lg border border-border bg-surface text-xs font-medium text-ink-secondary hover:text-primary hover:border-primary/40 inline-flex items-center gap-1.5 tabular-nums transition-colors"
+                        >
                           <Receipt className="w-3.5 h-3.5" />
-                          {item.invoice.invoice_code}
-                        </span>
+                          {item.invoice.payment_status === 'UNPAID'
+                            ? `Thanh toán ${item.invoice.invoice_code}`
+                            : item.invoice.invoice_code}
+                        </Link>
                       )}
                     </div>
                   </div>

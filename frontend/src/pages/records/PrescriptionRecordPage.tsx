@@ -159,9 +159,10 @@ export function PrescriptionRecordPage() {
               </div>
 
               {data.invoice.payment_status === 'UNPAID' && user?.role === 'PATIENT' && (
-                <span className="text-xs text-ink-muted px-3 py-1.5 rounded-lg bg-page border border-border">
-                  Thanh toán PayOS mở ở Tuần 3 (T11)
-                </span>
+                <Link to="/patient/invoices" className="clinic-btn-primary">
+                  <Receipt className="w-4 h-4" />
+                  Thanh toán PayOS
+                </Link>
               )}
             </section>
           )}

@@ -4,6 +4,7 @@ import { AuthProvider } from './contexts/AuthContext';
 import { HomePage } from './pages/HomePage';
 import { AdminAppointmentsPage } from './pages/admin/AdminAppointmentsPage';
 import { AdminDoctorsPage } from './pages/admin/AdminDoctorsPage';
+import { AdminInvoicesPage } from './pages/admin/AdminInvoicesPage';
 import { AdminMedicinesPage } from './pages/admin/AdminMedicinesPage';
 import { AdminOverviewPage } from './pages/admin/AdminOverviewPage';
 import { AdminSpecialtiesPage } from './pages/admin/AdminSpecialtiesPage';
@@ -15,6 +16,7 @@ import { DoctorExaminationPage } from './pages/doctor/DoctorExaminationPage';
 import { PatientAppointmentsPage } from './pages/patient/PatientAppointmentsPage';
 import { PatientBookingPage } from './pages/patient/PatientBookingPage';
 import { PatientDashboardPage } from './pages/patient/PatientDashboardPage';
+import { PatientInvoicesPage } from './pages/patient/PatientInvoicesPage';
 import { ProfilePage } from './pages/profile/ProfilePage';
 import { PrescriptionRecordPage } from './pages/records/PrescriptionRecordPage';
 
@@ -93,6 +95,14 @@ export default function App() {
               </ProtectedRoute>
             }
           />
+          <Route
+            path="/patient/invoices"
+            element={
+              <ProtectedRoute allowedRoles={['PATIENT']}>
+                <PatientInvoicesPage />
+              </ProtectedRoute>
+            }
+          />
 
           {/* Doctor Area */}
           <Route
@@ -150,6 +160,14 @@ export default function App() {
             element={
               <ProtectedRoute allowedRoles={['ADMIN']}>
                 <AdminAppointmentsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/invoices"
+            element={
+              <ProtectedRoute allowedRoles={['ADMIN']}>
+                <AdminInvoicesPage />
               </ProtectedRoute>
             }
           />
